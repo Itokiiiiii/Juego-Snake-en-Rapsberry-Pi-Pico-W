@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-pi-pico",
+      "id": "pico1",
+      "top": 156.6,
+      "left": 226.99,
+      "attrs": { "env": "micropython-20241129-v1.24.1" }
+    },
+    {
+      "type": "wokwi-max7219-matrix",
+      "id": "matrix1",
+      "top": 166.8,
+      "left": 10,
+      "attrs": { "chain": "1" }
+    },
+    { "type": "wokwi-analog-joystick", "id": "joystick1", "top": 60, "left": 385.99, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton-6mm",
+      "id": "btn1",
+      "top": 375.2,
+      "left": 342.19,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton-6mm",
+      "id": "btn2",
+      "top": 413.6,
+      "left": 342.19,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton-6mm",
+      "id": "btn3",
+      "top": 452,
+      "left": 342.19,
+      "attrs": { "color": "green", "xray": "1" }
+    }
+  ],
+  "connections": [
+    [ "pico1:3V3", "matrix1:V+", "green", [ "h33.6", "v-70.35", "h-192", "v48" ] ],
+    [ "pico1:GND.2", "matrix1:GND", "black", [ "h-92.4", "v-41.55" ] ],
+    [ "matrix1:DIN", "pico1:GP3", "green", [ "h0" ] ],
+    [ "matrix1:CS", "pico1:GP5", "green", [ "h76.8", "v9.6" ] ],
+    [ "matrix1:CLK", "pico1:GP2", "green", [ "h57.6", "v-28.8" ] ],
+    [ "joystick1:GND", "pico1:GND.5", "black", [ "v0" ] ],
+    [ "joystick1:SEL", "pico1:GP16", "green", [ "v0" ] ],
+    [ "btn1:2.l", "pico1:GP17", "green", [ "h-9.6", "v0.4" ] ],
+    [ "btn2:2.l", "pico1:GP18", "green", [ "h-19.2", "v0.4" ] ],
+    [ "btn3:2.l", "pico1:GP19", "green", [ "h-28.8", "v0.4" ] ],
+    [ "btn1:1.r", "pico1:GND.5", "black", [ "v0", "h10.4", "v-48" ] ],
+    [ "btn2:1.r", "pico1:GND.5", "black", [ "v0", "h10.4", "v-86.4" ] ],
+    [ "btn3:1.r", "pico1:GND.5", "black", [ "v0", "h10.4", "v-124.8" ] ],
+    [ "pico1:GP26", "joystick1:HORZ", "green", [ "h0" ] ],
+    [ "pico1:GP27", "joystick1:VERT", "green", [ "h0" ] ],
+    [ "pico1:3V3", "joystick1:VCC", "green", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
